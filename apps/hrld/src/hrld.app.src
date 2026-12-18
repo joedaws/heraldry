@@ -1,0 +1,10 @@
+{application, hrld, [
+    {description, "hrld (herald): a generic alert engine. Sources produce observations, rules decide, notifiers deliver."},
+    {vsn, "0.1.0"},
+    {registered, [hrld_sup, hrld_engine]},
+    {mod, {hrld_app, []}},
+    {applications, [kernel, stdlib, crypto, public_key, ssl, inets]},
+    {env, [{sources, []}, {rules, []}, {notifiers, #{log => hrld_notify_log}}]},
+    {licenses, ["Proprietary"]},
+    {links, []}
+]}.

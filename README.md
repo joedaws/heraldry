@@ -1,0 +1,65 @@
+# hrld (herald)
+
+Paid alerts built on public data. A **source** polls an API or page and
+produces observations. A user's **rules** decide when one matters. A
+**notifier** sends the alert. Each new vertical is just a new source.
+
+The first vertical is East Tennessee tailwaters: alerts when TVA/Corps
+release schedules change or a USGS gauge crosses a flow or temperature
+threshold.
+
+- [docs/validation.md](docs/validation.md): what people already pay to be
+  alerted about, a ranked list, and 2–3 cheap demand tests to run first.
+- [docs/architecture.md](docs/architecture.md): engine design, trade-offs,
+  and how to add a vertical.
+
+## Status
+
+This is a skeleton. It has:
+
+- One working source: **USGS Water Data OGC API** (latest continuous
+  readings).
+- Threshold (`above`/`below`, with N-reading confirmation) and `changed`
+  rules.
+- A once-only alert guarantee per event (dedupe key).
+- A log notifier.
+- An in-memory engine.
+- A Postgres schema, written but not yet wired up.
+- 16 EUnit tests. Dialyzer is clean.
+
+## Run it
+
+Requires Erlang/OTP 27+ (CI uses 27; it also runs on 25) and rebar3.
+
+```sh
+rebar3 eunit            # tests (no network needed)
+rebar3 dialyzer
+rebar3 shell            # starts the app; polls USGS every 15 min, logs alerts
+```
+
+Sources and dev rules are configured in `config/sys.config`. Set
+`USGS_API_KEY` for a higher USGS rate limit (optional).
+
+## Layout
+
+```
+apps/hrld/src/
+  hrld_source.erl      source behaviour + observation type
+  hrld_src_usgs.erl    USGS OGC API source
+  hrld_poller.erl      per-source timer, hash-skip, backoff
+  hrld_rules.erl       pure rule evaluation
+  hrld_engine.erl      history, rule dispatch, dedupe
+  hrld_notify*.erl     notifier behaviour, message format, log channel
+  hrld_http.erl        httpc wrapper (TLS verify, HTTPS_PROXY)
+  hrld_json.erl        JSON decode (OTP 27 json, fallback for older OTP)
+apps/hrld/priv/sql/    Postgres schema (next step)
+apps/hrld/test/        EUnit tests + saved source payloads
+```
+
+## Next steps (in order)
+
+1. Run the validation tests in `docs/validation.md`. These need no new code.
+2. Replace the hand-made USGS fixture with a real capture
+   (see `apps/hrld/test/fixtures/README.md`).
+3. TVA schedule source (`changed` rule) → email notifier → Postgres.
+4. `new_item` rule and weekly digest, if a B2B test passes.

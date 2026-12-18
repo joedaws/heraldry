@@ -1,0 +1,74 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "a1",
+      "geometry": {"type": "Point", "coordinates": [-83.6716, 35.6645]},
+      "properties": {
+        "id": "a1",
+        "time_series_id": "ts-discharge",
+        "monitoring_location_id": "USGS-03497300",
+        "parameter_code": "00060",
+        "statistic_id": "00011",
+        "time": "2026-12-18T14:30:00+00:00",
+        "value": "612",
+        "unit_of_measure": "ft^3/s",
+        "approval_status": "Provisional",
+        "qualifier": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "a2",
+      "geometry": {"type": "Point", "coordinates": [-83.6716, 35.6645]},
+      "properties": {
+        "id": "a2",
+        "time_series_id": "ts-temp",
+        "monitoring_location_id": "USGS-03497300",
+        "parameter_code": "00010",
+        "statistic_id": "00011",
+        "time": "2026-12-18T14:30:00+00:00",
+        "value": 7.4,
+        "unit_of_measure": "degC",
+        "approval_status": "Provisional",
+        "qualifier": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "a3",
+      "geometry": {"type": "Point", "coordinates": [-83.6716, 35.6645]},
+      "properties": {
+        "id": "a3",
+        "time_series_id": "ts-gage",
+        "monitoring_location_id": "USGS-03497300",
+        "parameter_code": "00065",
+        "statistic_id": "00011",
+        "time": "2026-12-18T14:30:00+00:00",
+        "value": "2.31",
+        "unit_of_measure": "ft",
+        "approval_status": "Provisional",
+        "qualifier": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "a4",
+      "geometry": null,
+      "properties": {
+        "id": "a4",
+        "time_series_id": "ts-ice",
+        "monitoring_location_id": "USGS-03497300",
+        "parameter_code": "00060",
+        "statistic_id": "00011",
+        "time": "2026-12-18T14:15:00+00:00",
+        "value": null,
+        "unit_of_measure": "ft^3/s",
+        "approval_status": "Provisional",
+        "qualifier": "ICE"
+      }
+    }
+  ],
+  "numberReturned": 4
+}
