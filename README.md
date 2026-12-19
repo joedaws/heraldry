@@ -12,6 +12,8 @@ threshold.
   alerted about, a ranked list, and 2–3 cheap demand tests to run first.
 - [docs/top3-deep-dive.md](docs/top3-deep-dive.md): the 3 most lucrative
   alert businesses and cold-call plans to prove someone pays.
+- [docs/permits/](docs/permits/): **current focus.** Permit-lead call sheet,
+  a 31-business call list, and what Knox-area permit data is public.
 - [docs/architecture.md](docs/architecture.md): engine design, trade-offs,
   and how to add a vertical.
 

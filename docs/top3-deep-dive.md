@@ -5,6 +5,12 @@ answered a different question ("what fits a side project?"). This doc asks
 what can **make real money**, and how to prove payment with cold calls
 before building._
 
+> **Status (2026-12-19): working on #2, permit leads.** Probate is
+> paused: the only easy data source is a free newspaper page, so reselling
+> it would feel like rent-seeking. Permit work:
+> [permits/call-sheet.md](permits/call-sheet.md),
+> [permits/data-access.md](permits/data-access.md).
+
 ## Bottom line
 
 | Rank | Idea | Buyer | Proven price today | Your edge |
