@@ -12,6 +12,8 @@ threshold.
   alerted about, a ranked list, and 2–3 cheap demand tests to run first.
 - [docs/top3-deep-dive.md](docs/top3-deep-dive.md): the 3 most lucrative
   alert businesses and cold-call plans to prove someone pays.
+- [docs/tailwater-red-team.md](docs/tailwater-red-team.md): the original idea,
+  red-teamed. Recommendation: build it free, as a portfolio project.
 - [docs/records-requests.md](docs/records-requests.md): **current step.**
   Three records requests that test for data no website collects.
 - [docs/permits/](docs/permits/): dropped. Permit-lead call sheet,
