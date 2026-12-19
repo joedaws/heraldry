@@ -34,14 +34,17 @@ _Started 2026-12-19 04:45 UTC. Joe checks back in the morning._
 | 07 | Virtual queue and waitlist for walk-in businesses (barbers, clinics, food trucks) | Real-time SMS | **WEAK** |
 | 08 | Rainout and field-status lines plus scheduling for youth sports and parks departments | Civic / sports | **DROP** |
 | 09 | Live captioning and searchable archives for small-town government meetings (ADA) | Accessibility / ML | **DROP** |
-| 10 | Leak and anomaly detection from smart-meter data for small water utilities | Utility analytics / ML | **WEAK** |
+| 10 | Leak and anomaly detection from smart-meter data for small water utilities | Utility analytics / ML | **DROPPED** after kill test |
 
 ## Ranking
 
 **No idea passed as a business.** Three are worth a cheap test (WEAK);
 the other seven are DROP. Each file has the proposal plus its red team.
 
-1. **10: Water-loss analytics for TN utilities (WEAK).**
+1. **10: Water-loss analytics for TN utilities: DROPPED (2026-12-19).**
+   The kill test found no smart meters confirmed among open cases, and
+   the plans it could read blame leaking pipes
+   ([kill test](10-water-loss-kill-test.md)). It was WEAK before the test.
    - **Salvage:** a one-time fixed-fee ($1.5–3k) "apparent-loss
      backtest". It finds stuck and under-reading meters in a utility's own
      smart-meter and billing exports, and produces the AWWA water-audit
