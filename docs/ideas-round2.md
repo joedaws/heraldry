@@ -1,0 +1,135 @@
+# Round 2: three alert ideas further afield
+
+_2026-12-19. Each idea is built on what killed rounds 1–2: data that's
+public online gets collected by someone else (probate notices, permits,
+bids). So each moat below is one of: **data we generate**, **data that
+takes a records request or court filing to get**, or **a hard
+transformation** (reading messy documents with ML)._
+
+Each idea is red-teamed in sequence below.
+
+---
+
+## A. Smokies cabin guardian: sensor alerts for short-term rental (STR) managers
+
+**Alert:** a text or call to the cabin manager when a Gatlinburg, Pigeon
+Forge or Sevier County cabin has:
+- a pipe-freeze risk (inside temp under 45°F)
+- a water leak
+- a power or internet outage
+- a hot tub out of temperature range
+- a noise or occupancy breach (party detection)
+
+**The moat is the data:** it comes from sensors **we install and own**.
+Nobody else has it.
+
+- **Buyer:** STR management companies managing dozens to hundreds of
+  cabins, and owners of a few cabins.
+- **Why they pay:** frozen pipes or a hot tub failure mean refunds, bad
+  reviews and damage claims, and cabins sit vacant between stays in winter.
+- **Price idea:** $15–25 per cabin per month, plus hardware at cost.
+- **Concierge test:** install off-the-shelf sensors in 5 cabins for one
+  manager. Joe watches the alerts and calls the manager himself.
+- **Context:**
+  - Unincorporated Sevier County has required STR permits since 2024.
+  - Pigeon Forge processed 1,200+ new STR applications in 2025.
+
+## B. Tennessee tax-sale surplus funds alerts
+
+**Alert:** when a Tennessee county tax sale produces **excess proceeds**
+(money left over after the tax debt), notify the buyer with the parcel,
+the former owner, the amount, and the claim deadline and process.
+
+- **Buyer:** surplus-recovery firms, probate and real estate attorneys,
+  and heir-search firms.
+- **Why they pay:** each claim can be worth thousands. Former owners and
+  heirs often don't know the money exists.
+- **The moat:** the data sits in Chancery Court tax-suit files and Clerk &
+  Master records, county by county (95 counties). It takes records requests
+  and court-file reading.
+- **Legal backdrop:** *Tyler v. Hennepin* (2023) made surplus a protected
+  property right. T.C.A. § 67-5-2702 sets the claim procedure, and Tennessee
+  courts are actively deciding these claims.
+- **Price idea:** $99–299 per county per month, or per-lead pricing.
+- **Concierge test:** one records request each to Knox, Blount and Sevier
+  Clerk & Masters for 2025–26 tax-sale excess proceeds. Then call 10
+  surplus-recovery firms with the real list.
+
+## C. Land-use agenda alerts: rezonings and variances near what you care about
+
+**Alert:** an ML pipeline reads planning commission, Board of Zoning
+Appeals and city council agendas, staff reports and minutes for ~15 East
+TN jurisdictions. It alerts when a rezoning, variance, subdivision plat or
+annexation touches a parcel, road or area the customer watches. The alert
+includes a summary, the hearing date and a link.
+
+- **Buyer:** commercial real estate brokers, developers and builders,
+  land-use attorneys, and businesses watching competitors' sites.
+  Neighborhood groups are a free-tier funnel.
+- **The moat:** the transformation. Agendas are scanned PDFs with parcel
+  IDs buried in staff reports. Matching them to a customer's watch area
+  takes parsing, geocoding and summarizing, which fits Joe's ML skills.
+- **Price idea:** $99–299/mo per firm.
+- **Concierge test:** Joe reads the next month of Knox Planning, Knoxville
+  BZA and Farragut agendas by hand. He sends 10 brokers or developers a
+  "what's coming near your listings" brief, then asks for a paid pilot.
+
+---
+
+## Red team results
+
+_(filled in below as each review finishes)_
+
+### A. Cabin guardian: **DROP**
+
+- **The "data we generate" moat isn't one.** A YoLink leak-and-freeze
+  sensor costs $23.99 plus a $59.99 hub
+  ([Walmart](https://www.walmart.com/ip/10285609357)). Ting's frozen-pipe
+  alerts are free to State Farm customers
+  ([Whisker Labs](https://www.whiskerlabs.com/introducing-frozen-pipe-alerts-and-early-prevention-with-ting)).
+  Hot tub makers ship remote alerts
+  ([Jacuzzi SmartTub](https://www.jacuzzi.com/smarttub.html)).
+- **Incumbents are cheaper:** Minut $5–10 per home
+  ([Minut](https://minut.com/pricing)), NoiseAware $15
+  ([NoiseAware](https://noiseaware.com/?p=9569)). Vacasa bundles noise
+  monitoring and a smart lock free
+  ([Vacasa](https://www.vacasa.com/property-management/smart-home-package-for-homeowners)).
+- **The market is shrinking.** Pigeon Forge active supply fell 27% in a
+  year ([AirDNA](https://www.airdna.co/vacation-rental-data/app/us/tennessee/pigeon-forge/supply)),
+  and operators report revenue down 22%
+  ([BiggerPockets](https://www.biggerpockets.com/forums/530/topics/1261896-sevier-county-revenue-down-22-this-year)).
+- **It's an installer business, not a data one.** It means truck rolls,
+  batteries, weak mountain connectivity, liability for a missed freeze, and
+  no ML.
+- **Kill test, if wanted:** call 5 local managers. It's dead if 3 or more
+  already use a system, or none will sign a paid 20-cabin pilot.
+
+### B. Tax-sale surplus alerts: **DROP**
+
+- **The data is public by law.** The clerk must file a report of sale with
+  each winning bid within 5 business days (T.C.A. § 67-5-2501,
+  [FindLaw](https://codes.findlaw.com/tn/title-67-taxes-and-licenses/tn-code-sect-67-5-2501/)).
+  Minimum bids are posted before the sale, so surplus is simple
+  subtraction. Blount hands out its excess-proceeds list on request
+  ([Blount](https://blounttn.gov/2175/Excess-Proceeds)). Excess Elite
+  already sells overage lists at $97–300/mo
+  ([Excess Elite](https://excesselite.com); TN coverage unverified).
+- **It preys on distressed people, the same red line as probate.**
+  - Owners can claim with a $25 motion; finders charge 20–75%.
+  - NJ Consumer Affairs warns about this
+    ([NJ](https://www.gloucestercountynj.gov/DocumentCenter/View/14910/NJ-Consumer-Affairs-Surplus-Funds-Scam-Sheet)),
+    and Indiana caps finder fees at 10%
+    ([HousingWire](https://www.housingwire.com/articles/36826-indiana-ag-warns-residents-of-homeowner-tax-sale-scam/)).
+  - State law already requires notifying the parties about any remainder
+    (§ 67-5-2502).
+- **The volume is thin.**
+  - There's a 1-year redemption period, and lienholders come first.
+  - Metro Nashville often buys unbid parcels, leaving no surplus
+    ([Davidson](https://chanceryclerkandmaster.nashville.gov/fees/delinquent-tax-sales/)).
+  - Knox Tax Sale 25 had 342 parcels in total.
+- **The buyers are course-buyers who churn**
+  ([BiggerPockets](https://www.biggerpockets.com/forums/56/topics/429755-bob-diamond-overage-business),
+  [Trustpilot](https://ca.trustpilot.com/review/surplusfund.com?page=5)).
+- **Tyler v. Hennepin changed nothing in TN.** Tennessee already returned
+  surplus
+  ([Kiplinger](https://www.kiplinger.com/taxes/tyler-home-equity-supreme-court-case)).
