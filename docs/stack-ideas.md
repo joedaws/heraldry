@@ -86,3 +86,50 @@ _(added as each review finishes)_
   texts the day's manifest when a release deviates from the calendar. API
   access is unverified, and it's worth a few hundred dollars a month at
   most.
+
+### B. Wholesale long-tail records data: **DROP as a business; it's a job lead**
+
+- **The buyers build it themselves or buy it.**
+  - ConstructConnect has a 430-person content acquisition group
+    ([exec page](https://www.constructconnect.com/executive-team)).
+  - GovSpend files tens of thousands of public records requests a month
+    itself ([support](https://support.govspend.com/data-overview-spending-pos)).
+  - Shovels scrapes in-house and acquired ReZone, a meeting-data company
+    ([CB Insights](https://www.cbinsights.com/company/shovels/financials)).
+  - None of them has a supplier program.
+- **Prices are at commodity level.**
+  - Apify scrapers cost $0.50–5 per 1,000 results
+    ([Apify](https://apify.com/publicdata/us-building-permits-scraper.md)).
+  - ScrapeHero charges $550 per site
+    ([pricing](https://scrapehero.com/pricing)).
+  - Offshore labor runs $6–15/hr, and PDF extraction is $10–20 per 1,000
+    pages ([Reducto](https://reducto.ai/blog/reducto-simple-transparent-document-processing-pricing)).
+- **The long tail is mostly covered already.**
+  - Quorum covers every city and county of 3,000+ people
+    ([Quorum](https://www.quorum.us/products/local-government/)).
+  - Hamlet covers 3,000+ governing bodies, and Shovels about 85% of the
+    US population.
+  - What's left is worth close to nothing.
+- **Few buyers, enterprise procurement.** MyTownView already sells local
+  government data for AI training
+  ([MyTownView](https://mytownview.com/data-licensing)).
+- **Salvage: the skill set is in demand, so treat this as a job lead.**
+  - Raydar, legal-records pipelines, $180–220k remote
+    ([posting](https://apply.workable.com/raydar/jobs/view/40AB4598D1.md))
+  - Sayari
+    ([posting](https://remotejobs.org/remote-jobs/data-engineer-remote-us-sayari))
+  - Hank ([posting](https://wellfound.com/jobs/5314849-data-engineer))
+  - CivicMarketplace
+    ([posting](https://remotive.com/remote/jobs/data/data-engineer-6123455))
+  - Shovels
+    ([posting](https://broadleaf-leech-f9b.notion.site/Data-Engineer-8c88bef8282d4d0ebdf74178c5e737d4))
+
+  Pitch the hrld engine (per-source pollers plus saved-fixture parser tests)
+  as a portfolio piece.
+
+## Bottom line
+
+Neither stack idea is a business for a few hours a week. The strongest
+signal from all of this is that **the work itself is hirable**. Use hrld as
+a portfolio project (for example the free tailwater tool) in the job
+search.
