@@ -143,8 +143,49 @@ Caddy, with a bearer token per agent, so cloud scheduled tasks can reach it.
 | 4 | Escalation, quiet hours, digest; email channel | An unacknowledged `urgent` message escalates; `low` messages arrive as a morning digest |
 | 5 | Streamable HTTP and tokens; deployed to a small VPS; README with a demo GIF | A cloud scheduled task uses it; ready to show as a portfolio piece |
 | 6 (optional) | Telegram, then Twilio SMS and voice once toll-free verification is done | SMS and voice escalation work end to end |
+| 7 (later) | Agent inboxes: recipients of kind `agent`, `inbox_list`, `inbox_ack`, `answer`, escalation from agent to human | One agent asks another; if there is no answer, Joe gets paged |
 
 The first demo that's worth showing comes at the end of phase 2 or 3.
+
+## Later phase: agent inboxes (agent-to-agent)
+
+**Goal:** a durable mailbox for agents that don't run at the same time,
+such as two cron jobs. It escalates to a human if an agent doesn't respond.
+It does **not** replace live task delegation: A2A covers that, and MCP
+covers agent-to-tool calls.
+
+**Design now so this is cheap later:** a recipient has a `kind` of
+`person` or `agent`, and `agent_inbox` is just another channel. Nothing in
+v1's `notify`/`ask` signatures changes.
+
+**New pieces**
+- Recipients of kind `agent`, named like `tailwater-bot`, each with its own
+  token and inbox. Only the operator can create them.
+- `notify(to: "agent:tailwater-bot", ...)` and `ask(...)` deliver into that
+  inbox instead of a phone.
+- New MCP tools for the receiving agent:
+
+  | Tool | Arguments | Returns |
+  |---|---|---|
+  | `inbox_list` | `since?`, `unread_only?` | messages and open questions addressed to this agent |
+  | `inbox_ack` | `message_id` | marks it handled (counts as the ACK for escalation) |
+  | `answer` | `ticket_id`, `answer` | answers an `ask` from another agent |
+
+- **Escalation across kinds:** a policy like "if `agent:reviewer-bot`
+  doesn't ACK or answer within 1h, notify `joe` with the original message."
+  It reuses the `gen_statem` escalation machinery.
+- **Permissions:**
+  - Each agent token can only read its own inbox.
+  - The operator sets an allowlist of which agents may message which.
+- **Loop protection:** per-pair rate limits and a hop count on forwarded
+  messages, so two agents can't ping-pong forever.
+
+**Example:** a daily "tailwater-bot" finds the TVA source format changed
+and can't parse it. It calls `ask(to: "agent:maintainer-bot", question:
+"TVA format changed, propose a parser fix?")`. If `maintainer-bot` hasn't
+answered by the next morning, Herald escalates to Joe by push.
+
+**Placement:** phase 7, after the human-facing phases 0–5 are solid.
 
 ## Open questions
 
