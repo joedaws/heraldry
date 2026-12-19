@@ -133,3 +133,51 @@ _(filled in below as each review finishes)_
 - **Tyler v. Hennepin changed nothing in TN.** Tennessee already returned
   surplus
   ([Kiplinger](https://www.kiplinger.com/taxes/tyler-home-equity-supreme-court-case)).
+
+### C. Land-use agenda alerts: **DROP**
+
+- **Crowded, including East TN.**
+  - Citizen Portal sells topic alerts for $15/mo
+    ([pricing](https://citizenportal.ai/memberships)) and already writes up
+    Knox County rezonings
+    ([example](https://citizenportal.ai/articles/7445564/Tennessee/Knox-County/Knox-County-approves-several-rezoning-requests-one-item-deferred))
+    and Blount plats.
+  - GatherGov has development-pipeline pages for Knoxville, Farragut and
+    Oak Ridge
+    ([Knoxville](https://www.gathergov.com/municipalities/knoxville-tn/development-pipeline)).
+  - Hamlet covers 3,000+ government bodies
+    ([PublicCEO](https://www.publicceo.com/2026/02/hamlet-launches-nationwide-public-meeting-coverage-over-3000-local-governments-videos-now-discoverable/)),
+    and Prophetic CouncilAI covers 3,500+ with parcel matching
+    ([CRE Daily](https://www.credaily.com/?p=224653)).
+- **Knox Planning gives it away.** It has agenda email subscriptions
+  ([agenda](https://www.knoxplanning.org/agenda)), a KGIS case map with
+  ~20,000 cases
+  ([KGIS](https://www.kgis.org/portal/Home/TabId/88/ArtMID/468/ArticleID/4872/MPC-launches-a-new-Case-Mapping-Viewer.aspx)),
+  and per-case pages. Owners within 300 ft get postcards, and signs and
+  newspaper notices are required by law
+  ([keep-up](https://knoxplanning.org/keep-up)).
+- **Tiny volume:** 141 rezoning approvals in Knox in all of 2025, about 12
+  a month
+  ([2025 report](https://knoxplanning.org/news/2026/0609/855/2025-development-activity-report-available)).
+- **The buyers are the applicants.** Attorneys and engineers run these
+  cases. The "scanned PDF / buried parcel ID" moat is false for Knox.
+
+---
+
+## What 8 killed ideas teach us
+
+Tailwaters (weak payer), probate (rent-seeking), permits, bids, cabins, tax
+surplus and land use all died for the same reasons:
+
+1. **Public online data gets collected by someone else.** National
+   AI-powered players now reach even small East TN towns, often free or
+   about $15/mo.
+2. **Local volume is tiny.** One region yields a few events a month per
+   buyer.
+3. **The buyers are already in the loop** through postcards, networks, or
+   being the applicant themselves.
+
+The only data that no review found collected anywhere needs a **records
+request or a relationship**: probate filings from the clerk, and bid
+results showing current contract holders. Those requests are drafted in
+[records-requests.md](records-requests.md).
