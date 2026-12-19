@@ -6,3 +6,6 @@ erl_crash.dump
 .rebar3/
 elm-stuff/
 .env
+
+# Real lead lists (addresses). Never commit.
+data/
