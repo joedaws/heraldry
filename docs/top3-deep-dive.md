@@ -5,7 +5,10 @@ answered a different question ("what fits a side project?"). This doc asks
 what can **make real money**, and how to prove payment with cold calls
 before building._
 
-> **Status (2026-12-19): working on #2, permit leads.** Probate is
+> **Status (2026-12-19, later): permit leads and bids are dropped (see
+> permits/red-team.md, bids/red-team.md). Next step: the records requests
+> in [records-requests.md](records-requests.md).** Earlier status:
+> working on #2, permit leads. Probate is
 > paused: the only easy data source is a free newspaper page, so reselling
 > it would feel like rent-seeking. Permit work:
 > [permits/call-sheet.md](permits/call-sheet.md),

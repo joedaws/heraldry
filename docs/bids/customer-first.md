@@ -1,5 +1,9 @@
 # East TN Grounds Bid Watch: line up a customer first
 
+> **DROPPED (2026-12-19).** Aggregators already carry most of these bids,
+> and the volume is tiny. See [red-team.md](red-team.md). What survives is
+> award history from records requests: [../records-requests.md](../records-requests.md).
+
 _Draft, 2026-12-19. No code. The goal is one paying customer before
 building anything._
 
