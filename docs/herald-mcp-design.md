@@ -139,13 +139,75 @@ Caddy, with a bearer token per agent, so cloud scheduled tasks can reach it.
 | 0 | Wire Postgres. Add a `messages` outbox and a `recipients` table with consent | A notify request survives a restart and sends exactly once |
 | 1 | `hrld_mcp` over stdio: `notify` and `ack_status`; ntfy channel | Claude Code pushes to Joe's phone, and a duplicate `dedupe_key` is suppressed |
 | 2 | `ask`, `get_answer`, `list_answers`; ntfy action buttons and inbound webhook | Joe taps "yes" on his phone, and the next agent run reads it |
-| 3 | `watch_create`, `watch_list`, `watch_delete` onto the existing engine; TVA schedule source | A scheduled Claude task registers Norris and South Holston watches, and Herald alerts on a change |
+| 3 | `watch_create`, `watch_list`, `watch_delete` stored in Postgres and loaded live; pollers started per watch; `observe` and the `http_json` source; TVA schedule source | A scheduled Claude task registers Norris and South Holston watches, and Herald alerts on a change |
 | 4 | Escalation, quiet hours, digest; email channel | An unacknowledged `urgent` message escalates; `low` messages arrive as a morning digest |
 | 5 | Streamable HTTP and tokens; deployed to a small VPS; README with a demo GIF | A cloud scheduled task uses it; ready to show as a portfolio piece |
 | 6 (optional) | Telegram, then Twilio SMS and voice once toll-free verification is done | SMS and voice escalation work end to end |
 | 7 (later) | Agent inboxes: recipients of kind `agent`, `inbox_list`, `inbox_ack`, `answer`, escalation from agent to human | One agent asks another; if there is no answer, Joe gets paged |
 
 The first demo that's worth showing comes at the end of phase 2 or 3.
+
+## How agents create alerts without touching code
+
+Watches are **data, not code**. An agent calls `watch_create`. Herald
+validates the request and stores it as a row in Postgres. The engine
+then loads it into the running system. No deploy, no restart, no code edit.
+
+**Three ways an agent can set up an alert**, from most to least
+structured:
+
+1. **A watch on a built-in source.** This covers `usgs` and `tva` (more
+   later). The agent picks a source, subject, metric, `op` and threshold:
+
+   ```json
+   {"name": "clinch-high", "source": "usgs", "subject": "USGS-03533000",
+    "metric": "discharge_cfs", "op": "above", "threshold": 3000,
+    "confirm": 2, "to": "joe", "priority": "high"}
+   ```
+
+   Herald checks that the source exists, the site is real (one test fetch),
+   and the op and arguments fit the metric. It then saves the rule and
+   makes sure a poller covers that subject.
+2. **A watch on a generic JSON feed (`http_json`).** For data without a
+   built-in source, the agent gives a URL, a JSONPath to the value or the
+   timestamp, and a poll interval, plus the same op and threshold. Limits:
+   - The URL's domain must be on an **operator allowlist**.
+   - Each URL has a minimum interval and a response-size cap.
+   - It's fetched with no credentials.
+
+   This turns most public APIs into watchable sources with nothing but
+   configuration.
+3. **Agent-pushed observations (`observe`).** For anything the agent can
+   only work out itself, such as scraping a page, reading a PDF or making a
+   judgment call, the agent runs on its own schedule and calls
+   `observe(watch: "norris-schedule", value: <text or number>,
+   observed_at)`. Herald applies the same rules (`changed`,
+   `above`/`below`, `new_item`), dedupe, quiet hours and escalation. The
+   agent supplies the data, and Herald decides whether and how to tell the
+   human.
+
+Plus one trigger that isn't based on data:
+- **`remind_at` / `remind_every`:** time-based reminders, e.g. "every
+  weekday 5pm, ask Joe whether tomorrow's trip is on".
+
+**What has to change in the current skeleton**
+
+| Now | Needed |
+|---|---|
+| Rules loaded from `sys.config` at boot | Rules stored in Postgres. `watch_create`/`watch_delete` call `hrld_engine:set_rules/1`, which already exists |
+| Sources and their site lists fixed in config | A `hrld_poller_sup` (`simple_one_for_one`). A source's subject set is the union of its active watches. Pollers start or stop as watches come and go |
+| Only built-in source modules | An `hrld_src_http_json` module (the `http_json` source in option 2), configured per watch |
+| No way for an agent to send in data | An `observe` tool that feeds `hrld_engine:ingest/1` directly, which already exists |
+
+**Guardrails:**
+- Per-agent caps on number of watches and polling frequency.
+- Domain allowlist for `http_json`.
+- Every watch records which agent created it.
+- `watch_list` shows the agent its own watches only.
+- Watches expire after a TTL unless renewed, so abandoned ones clean
+  themselves up.
+
+These changes go in **phase 3**.
 
 ## Later phase: agent inboxes (agent-to-agent)
 
