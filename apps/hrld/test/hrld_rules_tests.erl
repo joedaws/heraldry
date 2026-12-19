@@ -47,3 +47,34 @@ matches_test() ->
     ?assert(hrld_rules:matches(above(2), obs(1.0, 0))),
     ?assertNot(hrld_rules:matches(above(2), (obs(1.0, 0))#{subject := <<"other">>})),
     ?assertNot(hrld_rules:matches(above(2), (obs(1.0, 0))#{metric := water_temp_c})).
+
+%% new_item ------------------------------------------------------------
+
+item(Subject, Code) ->
+    #{source => knox_inspections, subject => Subject, metric => inspection,
+      value => <<"Scheduled">>, observed_at => <<"2026-09-25T00:00:00Z">>,
+      meta => #{permit_kind => <<"IRC-NEW">>, code => Code}}.
+
+new_house_final() ->
+    #{id => <<"r9">>, op => new_item, metric => inspection, source => knox_inspections,
+      where => #{permit_kind => [<<"IRC-NEW">>], code => [<<"960">>]}, channels => [log]}.
+
+new_item_matches_on_metric_and_where_test() ->
+    R = new_house_final(),
+    ?assert(hrld_rules:matches(R, item(<<"P1/960">>, <<"960">>))),
+    ?assertNot(hrld_rules:matches(R, item(<<"P1/245">>, <<"245">>))),
+    ?assertNot(hrld_rules:matches(R, (item(<<"P1/960">>, <<"960">>))#{source := usgs})),
+    ?assertNot(hrld_rules:matches(R, (item(<<"P1/960">>, <<"960">>))#{metric := discharge_cfs})),
+    ?assert(hrld_rules:matches(maps:remove(where, R), item(<<"P1/245">>, <<"245">>))).
+
+new_item_fires_once_per_subject_test() ->
+    R = new_house_final(),
+    First = item(<<"P1/960">>, <<"960">>),
+    ?assertMatch({fire, #{kind := new_item, dedupe_key := {<<"r9">>, <<"P1/960">>}}},
+                 hrld_rules:eval(R, [First])),
+    Again = First#{observed_at := <<"2026-09-26T00:00:00Z">>},
+    ?assertEqual(quiet, hrld_rules:eval(R, [Again, First])).
+
+new_item_formats_test() ->
+    {fire, A} = hrld_rules:eval(new_house_final(), [item(<<"P1/960">>, <<"960">>)]),
+    ?assertMatch(<<"P1/960 inspection is new: now Scheduled", _/binary>>, hrld_notify:format(A)).

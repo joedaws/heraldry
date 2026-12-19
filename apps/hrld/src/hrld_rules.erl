@@ -4,8 +4,12 @@
 %%   #{id, user_id, subject, metric, op, threshold, confirm, channels}
 %%   op = above | below   numeric threshold crossing (edge-triggered)
 %%      | changed         value differs from the previous observation
-%%   (Planned: new_item for "a new record appeared" sources such as
-%%    permits or bids, and days_before for date reminders.)
+%%      | new_item        first observation of a subject (a new permit,
+%%                        bid or inspection stage). The rule has no
+%%                        subject; it matches on metric, optional source,
+%%                        and an optional `where` filter on meta:
+%%                        #{code => [<<"960">>], permit_kind => [<<"IRC-NEW">>]}
+%%   (Planned: days_before for date reminders.)
 %%
 %% History is a newest-first list of observations for one subject+metric.
 -module(hrld_rules).
@@ -16,8 +20,18 @@
 -export_type([rule/0, alert/0]).
 
 -spec matches(rule(), hrld_source:observation()) -> boolean().
+matches(#{op := new_item, metric := M} = Rule, #{metric := M} = Obs) ->
+    maps:get(source, Rule, maps:get(source, Obs)) =:= maps:get(source, Obs)
+        andalso where(maps:get(where, Rule, #{}), maps:get(meta, Obs, #{}));
+matches(#{op := new_item}, _) -> false;
 matches(#{subject := S, metric := M}, #{subject := S, metric := M}) -> true;
 matches(_, _) -> false.
+
+%% Every key in Where must be in Meta with one of the listed values.
+where(Where, Meta) ->
+    maps:fold(fun(K, Allowed, Acc) ->
+                      Acc andalso lists:member(maps:get(K, Meta, undefined), Allowed)
+              end, true, Where).
 
 -spec eval(rule(), [hrld_source:observation()]) -> {fire, alert()} | quiet.
 eval(#{op := Op, threshold := T} = Rule, History) when Op =:= above; Op =:= below ->
@@ -46,6 +60,10 @@ eval(#{op := changed} = Rule, [Newest, Previous | _]) ->
         true -> {fire, alert(Rule, Newest, changed, maps:get(observed_at, Newest))};
         false -> quiet
     end;
+eval(#{op := new_item} = Rule, [Only]) ->
+    %% History is per subject, so one entry means we've never seen it.
+    {fire, (alert(Rule, Only, new_item, maps:get(observed_at, Only)))#{
+             dedupe_key => {maps:get(id, Rule), maps:get(subject, Only)}}};
 eval(_, _) ->
     quiet.
 

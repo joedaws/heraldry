@@ -12,3 +12,8 @@ on the parser:
 
 Then fix any test expectations that change. Each new source should get saved
 real payloads here; parser tests run against them, never the live site.
+
+`knox_daily_inspections.txt` is the City of Knoxville Daily Inspections List
+for 2026-09-25, extracted with `pdftotext -raw`. Street names, house numbers
+and inspector logins were replaced with fake ones (`156 ELM TEST LN`,
+`INSP01`); permit numbers, types, ZIPs, codes and statuses are real.

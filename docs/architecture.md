@@ -31,7 +31,7 @@ adding a source plus a few lines of config.
 |---|---|---|
 | `above` / `below` | done | Flow, temperature or lake level crossing a number. Edge-triggered: the newest `confirm` readings (default 2) must be past the threshold and the reading before them must not be. A river that is already high doesn't alert, and a single spike doesn't either. |
 | `changed` | done | A TVA/Corps schedule was posted or revised (the value is the schedule document). |
-| `new_item` | next | A new permit, bid or tax-sale record matching a keyword or area filter. The source emits one observation per record, and the engine alerts on IDs it hasn't seen. |
+| `new_item` | done | A new permit, bid or inspection stage. The source emits one observation per record; the rule has no subject, matches on `metric` (and optional `source`) plus a `where` filter on `meta` values, and fires the first time a subject appears. Dedupe key is `{rule_id, subject}`. Used by `hrld_src_knox_inspections` (subject = permit + inspection code). |
 | `days_before` | later | Deadline reminders (TWRA quota hunts, bid due dates). Fired by a clock, not by an observation. |
 | digest | next | Not a rule. It is a per-user schedule that bundles a day's or week's alerts into one email. B2B verticals will mostly want this. |
 
