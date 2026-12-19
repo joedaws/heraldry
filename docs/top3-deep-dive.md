@@ -84,6 +84,14 @@ annual tax-suit list. Paid add-on later: skip-traced phone numbers.
 - The DIY alternative is **4–8 hours per county per month at the
   courthouse**. That labor is what you are selling.
 
+> **Update (2026-12-19):** the court file is offline, but the *Knoxville
+> Focus* posts probate Notice to Creditors entries online every week, with
+> the personal representative's name and address. So a sample can be built
+> from home, but the moat is weaker than described below: the edge is now
+> the property match, speed and completeness. Details:
+> [probate/records-access.md](probate/records-access.md). Call sheet:
+> [probate/call-sheet.md](probate/call-sheet.md).
+
 **The data, and why it's a moat:**
 
 - **Probate:** Knox County Chancery Court's Probate Division (400 Main St,

@@ -1,0 +1,33 @@
+id,segment,business,website,phone,phone_source,area,priority,status,date_called,reached,current_source,monthly_spend,pain_1to5,sample_sent,paid,objection,notes
+1,cash buyer,East Tennessee Home Buyers LLC,easttnhomebuyers.com,(865) 935-8680,company site (verify),Knoxville + Maryville + Oak Ridge,A,,,,,,,,,,Executive Park Dr office; also Maryville office
+2,cash buyer,Nexus Homebuyers,bbb.org profile,(865) 999-0025,BBB profile (verify),Knoxville/Maryville/Powell,A,,,,,,,,,,BBB accredited since 2018
+3,cash buyer,Sunrise Properties - We Buy Houses,bbb.org profile,(865) 686-5494,BBB profile (verify),Knoxville/Alcoa/Maryville/Oak Ridge,A,,,,,,,,,,
+4,cash buyer,Pro Source Home Buyers,prosourcehomebuyers.com,(865) 268-4537,company site (verify),Knoxville + Chattanooga,A,,,,,,,,,,Kingston Pike office
+5,cash buyer,New Again Houses,newagainhouses.com,,find on site,Knox + Blount,A,,,,,,,,,,Has a 'sell a house in probate' page: already targets probate
+6,cash buyer,Shipwash Properties LLC (We Buy Houses in Knox County),webuyhousesinknoxcounty.com,,find on site,East TN (Farragut/Powell/Alcoa),A,,,,,,,,,,Based in Kingston
+7,cash buyer,Knoxville Home Guys,knoxvillehomeguys.com,,find on site / BBB,Knoxville,B,,,,,,,,,,
+8,cash buyer,Vol Homes,volhomes.com,,find on site,Knoxville + East TN,B,,,,,,,,,,
+9,cash buyer,Southern Sky Home Buyers,southernskyhomebuyers.com,,find on site,Knoxville,B,,,,,,,,,,
+10,cash buyer,East TN Properties,easttnpro.com,,find on site,Knoxville,B,,,,,,,,,,
+11,cash buyer,Sell My House Fast Knoxville,sellmyhousefastknoxvilletn.com,,find on site,Knoxville,B,,,,,,,,,,
+12,cash buyer,Tennessee State Home Buyers,tennesseestatehomebuyers.com,,find on site,Knoxville,B,,,,,,,,,,
+13,cash buyer,Capex Home Buyers,bbb.org listing,,find on BBB,Knox/Blount/Anderson,B,,,,,,,,,,BBB A+
+14,cash buyer,Reliant Home Buyers of TN,bbb.org listing,,find on BBB,Knoxville,B,,,,,,,,,,BBB A+; reportedly active since 2003
+15,cash buyer,Dignity Properties,dignityproperties.com,,find on site,Chattanooga-based; Knoxville page,C,,,,,,,,,,Ask if they want Knox + Hamilton
+16,cash buyer (franchise),HomeVestors - Dharma Properties LLC,homevestors.com,,find on homevestors.com,Knoxville,B,,,,,,,,,,Franchisees buy their own leads; phone in search results was ambiguous
+17,estate sale,Blue Moon Estate Sales (Knoxville),bluemoonestatesales.com/knoxville,,find on site,Greater Knoxville,B,,,,,,,,,,Second segment: they sell services to estates
+18,estate sale,Smokey Mountain Estate Sales,estatesales.org listing,,find on listing,Knoxville/Greenback,B,,,,,,,,,,
+19,estate sale,Everything Cool Estate Sales,homelight estate-sale roundup,,find online,Knoxville,B,,,,,,,,,,
+20,estate sale,Second Chances Estate Sales,third-party listing,,find online,Knoxville,C,,,,,,,,,,
+21,estate sale,Blue Ribbon Estate Sales,estatesales.org listing,,find on listing,Knoxville,C,,,,,,,,,,
+22,estate sale,PowerHouse Estate Sales,estatesales.org listing,,find on listing,Knoxville,C,,,,,,,,,,
+23,estate sale,Primrose Auctions & Appraisals,estatesales.org listing,,find on listing,Knoxville,C,,,,,,,,,,
+24,estate sale,Powell Auction & Real Estate,estatesales.org listing,,find on listing,Powell/Knoxville,B,,,,,,,,,,Also does real estate: may buy leads for both
+25,estate sale,Floyd's Antiques and Estate Sales,bbb.org listing,,find on BBB,Knox County,C,,,,,,,,,,
+26,estate sale,Estate Solutions of TN,estatesales.org listing,,find on listing,Knoxville,C,,,,,,,,,,
+27,estate sale,Total Estate Solutions,estatesales.org listing,,find on listing,Knoxville,C,,,,,,,,,,
+28,realtor,Realty Executives Associates (Farragut) - probate specialist agent,realtyexecutives.com/agents/Jeff-LaRue,,find on profile,Knoxville/Farragut,A,,,,,,,,,,Agent profile lists Certified Probate Specialist; ideal fit
+29,group,Knox REIA (monthly meetup),meetup.com/knoxreia,,n/a,Knoxville,A,,,,,,,,,,Attend + ask organizers for 2 min to pitch / sponsor table
+30,group,GRID Knoxville (monthly meetup + online community),meetup.com/grid-knoxville,,n/a,Knoxville,A,,,,,,,,,,300+ local members per its page
+31,find more,Bandit signs ('We buy houses' on roadsides),,,photo + call,Knox County,B,,,,,,,,,,Drive a few main roads; these are active buyers
+32,find more,BiggerPockets Knoxville forum: active local investors,biggerpockets.com/forums/754,,DM,Knoxville,B,,,,,,,,,,
