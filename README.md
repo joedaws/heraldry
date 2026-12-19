@@ -10,6 +10,8 @@ threshold.
 
 - [docs/validation.md](docs/validation.md): what people already pay to be
   alerted about, a ranked list, and 2–3 cheap demand tests to run first.
+- [docs/top3-deep-dive.md](docs/top3-deep-dive.md): the 3 most lucrative
+  alert businesses and cold-call plans to prove someone pays.
 - [docs/architecture.md](docs/architecture.md): engine design, trade-offs,
   and how to add a vertical.
 

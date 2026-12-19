@@ -3,6 +3,10 @@
 _Researched 2026-12-18. Prices are what the sources said at the time. Check
 them again before you rely on one._
 
+> **Update 2026-12-19:** for the "what's most lucrative?" question, see
+> [top3-deep-dive.md](top3-deep-dive.md). It ranks probate seller leads,
+> permit leads and regional bids above tailwaters, with cold-call tests.
+
 ## The short answer
 
 1. **Keep TVA tailwaters as the main bet, but test it as a manual service
