@@ -41,3 +41,34 @@ Call the clerks in 10 East TN counties (Blount, Loudon, Anderson, Sevier, Roane,
 - **Fewer people waiting in line** as online renewal spreads.
 - **Low price per office,** so it takes ~10 offices to reach $2k.
 - **Support calls during office hours,** while Joe is job hunting.
+
+## Red team
+
+_Adversarial review, 2026-12-19. "Inference" marks reviewer estimates._
+
+**Verdict:** WEAK. The "gap" is a sales pitch competing against vendors that already sell to clerks and are set up in a day. It gives a part-timer ten slow government sales cycles to get to $2k/mo.
+
+**Fatal flaws** (ranked)
+1. **Competitors already serve county clerks, cheaply and quickly.** Qtrac's Bullitt County (KY) Clerk case study shows text-to-join, live within a week, ~300 joins/day ([Qtrac](https://qtrac.com/case_studies/bullitt-county-clerks-office/)). Qminder lists the Okaloosa County Clerk and publishes $389/mo pricing with US SMS included ([Qminder gov](https://www.qminder.com/government), [pricing](https://qminder.com/pricing)). Qtrac's Starter tier claims setup in 24 hours ([Qtrac pricing](https://qtrac.com/?p=144)). Waitwhile has a government product page ([Waitwhile](https://waitwhile.com/government-waitlist)). "Too heavy and slow" is false. _Cheap disproof:_ ask 3 clerks whether Qtrac or Qminder has already pitched them.
+2. **"None at TN county clerks" is contradicted by the proposal's own source.** That Chattanooga article says the clerk's office "used an app that alerts those in line" about their status and expected wait ([Times Free Press](https://www.pressreader.com/usa/chattanooga-times-free-press/20200519/282016149520376)). Knox's motor-vehicle page pushes "Why Wait in Line," steering people to online channels ([Knox Clerk](https://knoxcounty.org/clerk/motorvehicle)). The clerks' own strategy is to get rid of lines, not manage them.
+3. **The math needs ~10 independently elected buyers.** Purchases under $25k (up to $50k with centralized purchasing) avoid sealed bids, but CTAS still advises three quotes "whenever possible" ([CTAS threshold](https://www.ctas.tennessee.edu/eli/dollar-threshold-chart), [CTAS 1983 law](https://www.ctas.tennessee.edu/eli/county-purchasing-law-1983)). _Inference:_ every office means a separate elected official, budget year and 3-quote file, and it's 6–12 months per logo. That makes month 3 billing a fantasy.
+4. **Support isn't part-time.** A queue that breaks at 8:05am on the 1st of the month, with residents in a parking lot, needs a same-hour fix. _Inference:_ that collides directly with interviews.
+5. **Voice-first is the only real feature, and it's thin.** The proposal itself cites eWAIT offering phone joins at ~$9/mo. _Inference:_ a vendor that cares can add it in a sprint.
+
+**Unsupported claims in the proposal**
+- "Too heavy and slow for a 3-window office": refuted by Qtrac's 24-hour Starter tier and Qminder's self-serve pricing.
+- "No RFP": true only below the threshold, and the 3-quote guidance still applies.
+- That rural residents prefer landline callback: no evidence of demand.
+- "Minutes saved" reports: no buyer quote saying a commission wants these.
+- Knox as "3–5 offices": Knox's own pages say both six and seven locations, and no one has validated the buyer.
+
+**2-hour kill test**
+Call 6 East TN clerks with three questions:
+1. Is a line a top-3 problem?
+2. Have you been quoted for a queue system, and by whom?
+3. Would you put $199/mo in the FY2027 budget?
+
+Fewer than 2 clerks saying "yes, line problem, no vendor" kills it.
+
+**Salvage**
+Narrowest version: a **month-end overflow** line for a single office that's already in the news for waits. Voice and SMS only, sold as a $500 one-season pilot. Treat it as a reference-building experiment, not the $2k/mo business.

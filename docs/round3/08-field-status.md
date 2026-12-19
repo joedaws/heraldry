@@ -38,3 +38,34 @@ Call the athletic supervisors at 8 East TN parks departments and 2 tournament co
 - **Field closure is a judgment call** that supervisors may not hand to a model.
 - **Peak support load** lands on rainy spring weekday afternoons, while Joe is interviewing.
 - **Weakest of the two ideas:** reaching $2k/mo is a stretch.
+
+## Red team
+
+_Adversarial review, 2026-12-19. "Inference" marks reviewer estimates._
+
+**Verdict:** DROP. The commodity half is already sold and is "good enough." The valuable half (automated cross-league rescheduling) needs data, trust and integration that a few hours a week can't supply, on a seasonal market that tops out below $2k/mo.
+
+**Fatal flaws** (ranked)
+1. **Notification fan-out is already solved.** Rainout Line sells a local number with "No Busy" signal and up to 80k combined texts/calls ([Rainout Line](https://v2.rainoutline.com)), and it pitches leagues directly ([leagues](https://rainoutline.com/landing/leagues)). TeamSideline notifies impacted teams automatically when a game is cancelled ([TeamSideline](https://support.teamsideline.com/hc/en-us/articles/201151747-How-to-Cancel-Reschedule-Games)). Officials get Arbiter alerts on cancellation ([officials guide](https://docs.google.com/document/d/1w6og8W2EdJwksRY9OvSCq65KUj4kMvcT/export?format=pdf)). The Erlang edge buys nothing.
+2. **Automated make-up scheduling already exists.** Playbook advertises algorithmic re-slotting by venue, team and official availability, plus notifications ([Playbook](https://landing.callplaybook.com/features/league-scheduling-software)). Otto Sport has weather-rescheduling workflows ([Otto](https://intercom.help/ottosport/en/articles/12656876-reschedule-games-due-to-weather)). Even as the "only value," the gap isn't empty.
+3. **The decision model fights policy and physics.** Departments close on fixed rules, such as 24–48h after measurable rain ([San Clemente](https://san-clemente.org/recreation-community/parks/sports-fields/field-closures)), or visual checks ([Fairfax](https://myffx.fairfaxcounty.gov/parks/sites/parks/files/Assets/documents/PDF/guidelines-for-determining-rectangle-field-playability.pdf)). Closure depends on shade, drainage and soil type ([Arlington](https://www.arlingtonva.us/Government/Departments/Parks-Recreation/Programs/Sports/Foul-Weather-Field-Facts)). Sensor vendors like METER and Toro Turf Guard already sell to field managers ([METER](https://metergroup.com/solutions/turf/turfgrass-irrigation-management/)). _Inference:_ a department has maybe 10–30 labeled closures per field per year, which is too few to train on. And no supervisor will let a model take the blame for a torn-up field or an injury.
+4. **The local anchor already has a line.** KPRD runs 865-215-INFO, updated at 4pm ([Knoxville](https://knoxvilletn.gov/government/city_departments_offices/parks_and_recreation/contact_information)).
+5. **The revenue doesn't add up.** _Inference:_ 10–13 departments at ~$1,800/yr, each a separate municipal buyer, with off-season churn. Peak support lands on rainy spring afternoons.
+
+**Unsupported claims in the proposal**
+- "Rainout Line is just a status board": it does mass texts and calls.
+- "Nobody combines decision and aftermath": no search for Playbook, Otto or TeamSideline.
+- "Drainage model learned from closures": no evidence that the closure logs exist.
+- "Hours lost per rainy week": not quantified.
+- The $500 pilot: Rainout Line's own testimonial cites ~$399.
+
+**2-hour kill test**
+Call 5 athletic supervisors (KPRD, Knox County, Farragut, Maryville, Oak Ridge) and ask:
+1. Who reschedules make-ups today?
+2. Do you keep closure logs?
+3. Would you pay more than Rainout Line for auto make-ups?
+
+Fewer than 2 with logs and a "yes" kills it.
+
+**Salvage**
+None worth Joe's hours. At most, offer one tournament complex a manual "make-up matcher" as a consulting gig.
