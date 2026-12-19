@@ -35,3 +35,27 @@ City recorders and clerks, utility district managers, county records officers an
 - **Incumbents:** NextRequest and GovQA could add AI redaction and cheaper tiers.
 - **Sensitive records:** police records involve CJIS rules and video, so stay out of law enforcement at first.
 - **Sales speed:** government buying is slow, even under purchasing thresholds.
+
+## Red team
+**Verdict:** DROP: the "gap" is cheaper and more crowded than claimed, and the one piece that's actually new (picking a TCA exception automatically) is unpaid legal judgment that Joe would carry the liability for.
+
+**Fatal flaws** (ranked)
+1. **The price gap isn't real.** CivicRecordsOnline sells a portal with redaction at $99–$299/mo, with no contract and a free trial ([G2](https://www.g2.com/products/civicrecordsonline/pricing)). GovQA lists a starting price of about $2k/yr ([Capterra](https://www.capterra.com/p/127701/WebQA/)). That sits at or under the proposed $150–$300/mo. TN towns such as Portland already use NextRequest ([Portland TN](https://cityofportlandtn.gov/309/Open-Records-Request)). *Cheap disproof:* ask 5 clerks what they pay now; most will say $0 or a cheap portal.
+2. **The citation log already exists.** JustFOIA has the user pick an exemption reason for each redaction and logs it ([JustFOIA](https://www.justfoia.com/product-features/redaction/)). Casepoint and Logikcull support custom, jurisdiction-specific exemption codes ([Casepoint](https://guide.casepoint.com/resource-center/docs/redaction-codes-1), [Logikcull](https://www.logikcull.com/blog/how-public-records-teams-automate-redaction-from-intake-to-release)). What's left is having ML *suggest* which TN exception applies. *Disproof:* load 20 TN codes into a trial account in an afternoon.
+3. **Suggesting exceptions is legal judgment.** Choosing which of 538+ exceptions justifies withholding is what the city attorney and OORC do, and the agency carries the burden ([MTAS](https://www.mtas.tennessee.edu/reference/redaction-process)). A non-lawyer vendor's tool that gets it wrong creates unauthorized-practice and negligence exposure (*inference*). Vendors stress human-in-the-loop review for this reason ([CivicPlus](https://www.civicplus.com/blog/rr/avoiding-redaction-mistakes-with-ai/)). "The clerk approves" doesn't protect against a leaked SSN.
+4. **Recovering the fee is mostly fiction.** The first hour of labor is free, and redaction time is included in that hour ([MTAS](https://www.mtas.tennessee.edu/reference/schedule-charges-copies-public-records)). Requests at a 2–10/mo agency mostly run under an hour (*inference*). A $99 fee per request is more than the clerk's own wage cost.
+5. **Volume and data handling.** Nobody publishes per-agency request counts. The OORC annual reports don't break them out ([OORC](https://comptroller.tn.gov/office-functions/open-records-counsel/office-of-open-records-counsel/annual-report.html)). Each request also means taking custody of unredacted SSNs, juvenile and medical records. That brings breach liability, insurance, and data-retention terms in every contract (*inference*).
+6. **It won't fit a few hours a week.** "Done by hand within 48 hours" is service labor on deadlines. A 7-business-day statutory clock doesn't wait for a job interview.
+
+**Unsupported claims in the proposal**
+- "$6k–$14k is out of their budget": it ignores the $99–$299/mo options.
+- "None tags each redaction with the TCA exception": false. The feature exists, and only automatic suggestion is missing.
+- 2–10 requests/mo per agency: no source given.
+- Our fee as "partly recoverable": undercut by the free first hour.
+- 30 prospects from MTAS/TAUD will answer cold: untested.
+
+**2-hour kill test**
+Call or email 10 East TN city recorders. Ask three things: how many requests last month, how many took more than an hour of redaction, and what they pay for tools. Kill the idea if fewer than 3 had a request over an hour, or if any already use a portal.
+
+**Salvage**
+The narrowest version is a **free** TN exception lookup or cheat-sheet, offered as a lead magnet. Alternatively, a one-off paid job for a utility district with a big pending request, at $500+, handled with the district's own attorney. Neither reaches $2k/mo.

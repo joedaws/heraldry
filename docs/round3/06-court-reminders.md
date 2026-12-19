@@ -34,3 +34,30 @@ This is Erlang's home turf: millions of scheduled timers, Twilio voice and SMS, 
 - **Data access:** docket exports from 14 systems; clerks may not export.
 - **Liability and compliance:** a wrong date sent means a wrongful-warrant story. Robocall rules (TCPA) and a CJIS review also apply.
 - **Verdict going in:** weak gap. Low priority unless the first clerk calls show city courts get nothing today.
+
+## Red team
+**Verdict:** DROP: the proposal itself admits the gap is thin, and Tennessee courts are telling the public right now that court texts about tickets are scams.
+
+**Fatal flaws** (ranked)
+1. **The channel is poisoned.** The TN Supreme Court, Davidson Circuit Clerk and TDOSHS publicly say courts don't text about tickets and tell people to delete those texts ([TN Courts](https://tncourts.gov/node/11449226), [TDOSHS](https://www.tn.gov/safety/news/2025/6/5/tennessee-department-of-safety-and-homeland-security-and-tennessee-highway-patrol-warn-of--outstanding-traffic-ticket--scam.html), [Nashville Clerk](https://circuitclerk.nashville.gov/wp-content/uploads/Press-Release-Spam-Text-Messages-FInal.pdf)). A "you missed court, here's how to reset" message to a traffic defendant looks exactly like the scam. *Disproof:* ask 5 clerks whether they'd put their name on that text.
+2. **TCPA exposure lands on Joe.** The FCC held that state and local government *contractors* are "persons" who need prior express consent for autodialed or prerecorded calls ([Fed. Reg. 2021](https://regulations.justia.com/regulations/fedreg/2021/02/12/2020-29016.html), [Wiley](https://www.wiley.law/alert-FCC-Clarifies-That-Government-Contractors-Must-Obtain-Prior-Express-Consent-Under-the-TCPA)). Calling numbers scraped off citations is class-action bait at $500–$1,500 per call (*inference* that citation numbers carry no valid consent). The voice piece the proposal calls "unique" is the riskiest part.
+3. **City courts' incentives don't match the pitch.** A municipal traffic FTA mostly means a default judgment plus a report to the Department of Safety, not a warrant served by an officer ([MTAS](https://mtas.tennessee.edu/reference/failure-appear-court-traffic-violation)). So "cheaper than one warrant" rarely applies, and default fines still bring the city money (*inference*).
+4. **The incumbent is a call away.** eCourtDate already does two-way messaging and pre-warrant escalation for small municipalities. The proposal concedes this. Tennessee didn't even answer Pew's survey ([Pew](https://www.pew.org/-/media/assets/2025/05/states-underuse-court-date-reminders.pdf)), so demand is unmeasured.
+5. **The data work and the liability rule out a few hours a week.** Weekly docket CSVs come from up to 14 different systems, and continuances happen the same day. One wrong date leads to a wrongful default or warrant, and someone has to be on call (*inference*). That's an ops job, not a side project.
+
+**Unsupported claims in the proposal**
+- "City courts are often outside TnCIS and get nothing": the only local evidence found is Clarksville Municipal, which already texts about FTAs and missed payments ([Clarksville Now](https://clarksvillenow.com/?p=551571)).
+- Clerks will email a weekly CSV: untested.
+- $200–$400/mo is in budget: no city court budget was cited.
+- "Window before the state": SB 2099 could return in any session ([BillTrack50](https://www.billtrack50.com/billdetail/1960828)).
+
+**2-hour kill test**
+Call 8 East TN municipal court clerks (Maryville, Alcoa, Farragut, Sevierville, etc.) and ask three things:
+1. Do you remind defendants today?
+2. What happens on an FTA: a warrant or a default?
+3. Would you sign a $199 PO this quarter?
+
+Kill the idea if fewer than 2 say yes to the PO, or if most say FTAs end in default.
+
+**Salvage**
+None as a court product. At most, an opt-in reminder add-on for **bail bond agencies**, where the defendant consents at signing. Even there, Captira already charges $99/mo, so it isn't a $2k/mo business.
