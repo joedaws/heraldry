@@ -33,3 +33,26 @@ Email 25 publishers with live or upcoming Kickstarter campaigns of $20k to $150k
 - Publishers have thin margins and are wary of digital work (BGA is free to them).
 - Hosting revenue fades once a campaign ends, and the founder still owes support for years.
 - An Erlang/OTP competitor (asobi) and TurnKit are already in place.
+
+## Red team
+**Verdict:** DROP. The proposal concedes the backend is commoditized, and what's left is deadline-driven client dev work for an audience that is actively hostile to required apps.
+
+**Fatal flaws** (ranked)
+1. **The buyers are app-averse.** Stonemaier says it would rarely make an app-dependent game, and warns that software overruns can bankrupt a campaign ([Stonemaier](https://stonemaiergames.com/?p=13226)). In a Noble Knight poll, about 30% dislike apps in board games, and most prefer *optional* apps ([Noble Knight](https://play.nobleknight.com/?p=9324)). Backers fear unmaintained apps killing the game ([BackerKit](https://www.backerkit.com/c/restoration-games/return-to-dark-tower/discussions/489/comments/2841)). *Cheap disproof:* count the hybrid "phone as hidden hand" games among the top 50 Kickstarter tabletop projects of 2026. Inference: very few.
+2. **Long-tail support liability.** A backer's game dies when the founder's server dies, and the founder owes uptime for years after a $4k fee (inference, consistent with the BackerKit thread). That's the opposite of a few hours a week.
+3. **Platforms already exist.** AirConsole pays developers from a subscription pool for browser and phone-controller games ([AirConsole](https://developers.airconsole.com/revenue-page)). Gaming Couch is browser-based, uses phones as controllers and is opening to third-party games ([HN](https://hn.svelte.dev/item/46344573)). Cluesheet-style secret-sheet controller apps already exist ([App Store](https://apps.apple.com/gb/app/id1202159803)). Colyseus is $15/mo ([Colyseus](https://colyseus.io/pricing)), and asobi is free on Erlang ([Defold forum](https://forum.defold.com/t/asobi-open-source-multiplayer-game-backend-for-defold/82612)).
+4. **The revenue math fails the $2k/mo rule.** Two $4k builds a year is about $667/mo (inference). Hitting $2k/mo needs about 6 builds a year, each with a Kickstarter deadline, while job hunting.
+5. **Small, thin-margin buyers.** Publishers at $20k–150k spend 25–35% on manufacturing ([Pledgebox](https://www.pledgebox.com/post/crowdfunding-board-games)). Inference: a $4k app is a big chunk of a $20k campaign's margin.
+
+**Unsupported claims in the proposal**
+- "Companion apps are rebuilt one game at a time" is offered as demand. It's equally evidence that publishers rarely do this.
+- The $3k–8k build fee has no comparable quotes. Search found no reliable app-cost benchmark.
+- The QR, no-install angle is presented as novel. Jackbox, AirConsole and Gaming Couch already normalized it.
+
+**2-hour kill test**
+1. Pull 25 live or upcoming $20k–150k tabletop campaigns, and count how many have any digital or app stretch goal.
+2. DM the 5 most likely publishers: "Would you pay $500 now for a hidden-hand browser prototype?"
+
+**Kill if:** under 3 of 25 campaigns touch digital, or none of the 5 replies with a price.
+
+**Salvage:** None as a business. At most, publish a free open-source Elm/OTP "secret hand" demo as a portfolio piece for the job hunt. That's its real value.

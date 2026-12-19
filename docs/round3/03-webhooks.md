@@ -34,3 +34,25 @@ Monitors detect failures but can't recover the data. Zapier itself says that rep
 - **Reliability promise.** We would be selling uptime, so our own outage is fatal. That conflicts with a few hours a week of on-call.
 - **Platform risk.** Zapier, Make or Bubble could fix silent drops natively.
 - **Hard to find buyers.** Agencies are scattered and online-only, so cold calling won't work well and outreach is mostly DMs and email.
+
+## Red team
+**Verdict:** DROP. This is Hookdeck plus a phone call, sold to a scattered buyer who already uses free retries and $19 monitors, and it is an uptime promise that a few hours a week can't keep.
+
+**Fatal flaws** (ranked)
+1. **The core gap is already covered.** Hookdeck publishes a guide titled ["receive and replay external webhooks in Zapier"](https://hookdeck.com/webhooks/platforms/how-to-receive-and-replay-external-webhooks-in-zapier-with-hookdeck). Its [pricing page](https://hookdeck.com/pricing) includes Issues alerts on every tier, with a free tier and paid plans estimated at $15–39/mo ([gappsy](https://www.gappsy.com/tools/hookdeck/pricing/), [spotsaas](https://www.spotsaas.com/product/hookdeck/pricing)). The agency layer exists too: PolarSentry and the Watchflow Make app ([Make community](https://community.make.com/t/detecting-a-scenario-that-silently-stopped-running/114484), [Watchflow](https://apps.make.com/watchflow.md)). What remains is a per-client view and a voice call, and the voice call is a feature, not a product. *Cheap disproof:* find 3 agencies that tried Hookdeck and left over the missing per-client view.
+2. **Sources already store and retry their events.** Stripe retries for 3 days and allows resends from the dashboard for 15 days ([Stripe docs](https://docs.stripe.com/webhooks/process-undelivered-events)). Shopify retries 8 times over 4 hours ([Shopify changelog](https://shopify.dev/changelog/updates-to-webhook-retry-mechanism)). *Inference:* most agency flows use native Zapier/Make app triggers rather than raw webhook URLs, so a relay can't sit in front of them at all. *Disproof:* audit 5 agencies' flows and count the raw-webhook triggers.
+3. **Price anchoring kills $99–199/mo.** Monitoring costs $19 and Hookdeck costs about $39, and EventDock's own blog concedes Hookdeck undercuts its $149 plan ([dev.to](https://dev.to/eventdock/hookdeck-vs-eventdock-pricing-features-real-tests-2026-5cf8)). *Disproof:* 3 agencies prepay $99.
+4. **The operations break the time rule.** He'd be selling ingest uptime: one outage drops a client's orders, and he becomes the cause. That isn't compatible with a job hunt (inference).
+5. **There's no channel.** Buyers are online-only DM targets, the proposal's own risk section concedes it, and he has no audience.
+
+**Unsupported claims in the proposal**
+- "None of the competitors offer voice": not checked against incident tools like PagerDuty or Better Stack (inference: they do).
+- "3–5 orders a day lost": the source is a single forum post from about 2020.
+- Platforms being slow to fix drops: unverified.
+- 12–20 agencies at $99–199: no evidence of willingness to pay.
+
+**2-hour kill test**
+1. DM 20 Make/Zapier partner agencies: "Has a client lost data to a dropped webhook in the last 90 days? Would you pay $99/mo to never have it happen again?"
+2. Kill the idea if fewer than 3 describe a real incident with a raw webhook URL, or if fewer than 1 says yes to the price.
+
+**Salvage:** none worth his hours. At most, write a Hookdeck + Twilio recipe blog post as a portfolio piece.

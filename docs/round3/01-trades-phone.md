@@ -33,3 +33,26 @@ Call 20 Knoxville-area tow yards on the KPD/KCSO rotation lists after 9 p.m. and
 - Liability: if the AI misquotes a release fee or a hazard is missed, the founder gets the angry 3 a.m. call.
 - Towbook could bundle this feature for free.
 - Pager and support load at night clashes with job hunting.
+
+## Red team
+**Verdict:** DROP. The proposal admits there's no gap, and the one "thin opening" (impound-release questions) is already advertised by at least four vendors.
+
+**Fatal flaws** (ranked)
+1. **The impound niche is already sold.** AgentZap's Towbook page says it answers impound calls, explains lien timelines, gives release requirements and logs them in Towbook, at $109/mo ([AgentZap](https://agentzap.ai/integrations/towbook)). Retell lists "impound and release questions" ([Retell](https://www.retellai.com/use-cases/towing-answering-service)), and Carly says it handles release calls from $35/mo ([Carly](https://www.usecarly.com/blog/best-ai-automation-tools-towbook/)). Towbook is shipping its own AI, Towbi ([Towbook](https://future.towbook.com/)). *Cheap disproof:* ask 5 Towbook yards whether AgentZap's lookup fails on "what do I owe." Nobody will pay $150 for a $109 feature.
+2. **Price floor near zero.** SkipCalls is $199/yr, and Goodcall is $49/mo plus per-minute ([SkipCalls](https://skipcalls.com/towing/skipcalls-pricing-for-towing-company-worth-it-vs-losing-one-tow-call-a-night-set), [Goodcall](https://www.goodcall.com/answering-service/towing-company)). The $150 assumption needs a reason to charge 3× the floor, and there isn't one.
+3. **The Knoxville test targets the wrong buyer.** Knoxville runs a city impound lot that wreckers deliver to around the clock, with release hours of 8 a.m. to 11 p.m. on weekdays ([KnoxvilleTN.gov](https://www.knoxvilletn.gov/services/impound_lot), [Aug 2026 hours](https://www.knoxvilletn.gov/news/2026/new_hours_at_city_impoundment_lot_begin_aug_8)). *Inference:* many KPD tows sit at the city lot, not at small yards, so the "police-tow impound line" volume is smaller than claimed. *Disproof:* one call to the Wrecker Services Commission.
+4. **Legal exposure on quoted fees.** TN bars storage fees on days a vehicle isn't available for release, restricts gate fees, and creates civil liability for wrongful non-release ([TCA 55-23-103](https://law.justia.com/codes/tennessee/2021/title-55/chapter-23/section-55-23-103/), [TN Revenue](https://www.tn.gov/revenue/title-and-registration/vehicle-titling/abandoned/abandoned-vehicles-procedure-.html)). An AI that misquotes a fee creates a dispute with the yard's name on it.
+5. **Doesn't fit a few hours a week.** Getting 14 tow owners means night calls, cold sales and on-call support for a live phone line (inference). That's a sales job, not a side project.
+
+**Unsupported claims in the proposal**
+- "No vendor shows documented live lookup." AgentZap's Towbook sync plus its release-requirements answers imply it already exists.
+- The "$150/mo realistic" price has no evidence above the $49–109 competitors.
+- The Lilach Bullock citation is a software-roundup blog, not evidence of willingness to pay.
+
+**2-hour kill test**
+1. Sign up for AgentZap or Carly trials, or watch their demos, and ask one: "my car was towed, what do I owe and what do I bring?"
+2. Call 10 Knoxville yards after 9 p.m. and record who answers and whether it's already an AI.
+
+**Kill if:** a competitor answers the question correctly, or 5 or more yards already have an answering service.
+
+**Salvage:** None as a product. At most, a one-off $500 setup gig configuring AgentZap or Retell for a local yard. That's consulting, and it doesn't reach $2k/mo.
