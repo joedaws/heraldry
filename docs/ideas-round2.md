@@ -181,3 +181,46 @@ The only data that no review found collected anywhere needs a **records
 request or a relationship**: probate filings from the clerk, and bid
 results showing current contract holders. Those requests are drafted in
 [records-requests.md](records-requests.md).
+
+---
+
+## D. Opt-in text alerts for dumbphones: **DROP as a consumer product**
+
+_Idea: people text a keyword to subscribe to public feeds (weather, air
+quality, rivers, TVA) as SMS, for $3–5/mo._
+
+- **Every feed already has a free or cheaper text channel:**
+  - iAlert's daily forecast by text is $2.25/mo
+    ([iAlert](https://ialert.com/services/daily-forecast-alerts.php)).
+  - WeatherUSA sends county alerts free
+    ([WeatherUSA](https://weatherusa.net/alerts)).
+  - USGS WaterAlert texts free, about 5M texts in FY25
+    ([USGS](https://accounts.waterdata.usgs.gov/wateralert/service)).
+  - EnviroFlash sends air-quality texts free.
+  - Knox County Everbridge alerts are free
+    ([WBIR](https://wbir.com/article/news/local/emergency-alerts-signup-in-east-tennessee/51-c1b21cf8-ce5b-42f2-84b6-ba370a251e36)).
+  - The government's emergency alerts (WEA) reach every phone
+    ([NWS](https://weather.gov/wrn/wea)).
+- **The phones are absorbing the need.**
+  - The Mudita Kompakt has a weather app.
+  - The Light Phone III has a Tool Library of 40+ tools, open to outside
+    developers
+    ([Android Authority](https://androidauthority.com/light-phone-app-store-tool-library-3743798)).
+- **The market is small, and the headline number is weak.**
+  - The 148% figure comes from an unverifiable source.
+  - North America bought 1.7M feature phones in 2025
+    ([Counterpoint](https://counterpointresearch.com/jp/insights/Dumbphones%20are%20getting%20smarter%20and%20more%20premium.%20Are%20they%20the%20solution%20for%20disillusioned%20phone%20addicts)).
+  - r/dumbphones had ~50k members in 2024.
+  - Paid SMS assistants (NoSurfSMS, ai2006) already target this crowd.
+- **The math is a hobby.**
+  - Texts cost about $0.40–0.80 per user per month
+    ([Twilio pricing](https://www.twilio.com/en-us/sms/pricing/us)), on top
+    of card fees.
+  - A sole-proprietor carrier registration is capped at 1 number
+    ([Twilio](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc/direct-sole-proprietor-registration-overview-new%20experience)).
+  - Reaching $2k/mo would take about 800–1,000 subscribers.
+- **Salvage the red team points to:** TVA/USACE release plus gauge texts for
+  specific tailwaters, sold B2B to 3–5 fly shops or outfitters at
+  $25–50/mo to forward to guides and clients. That's the original
+  tailwater "Guide plan". It likely stays under $2k/mo, so treat it as a
+  portfolio piece for the engine, not a business.
