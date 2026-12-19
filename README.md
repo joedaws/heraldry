@@ -1,12 +1,20 @@
-# hrld (herald)
+# hrld (Herald)
 
-Paid alerts built on public data. A **source** polls an API or page and
-produces observations. A user's **rules** decide when one matters. A
-**notifier** sends the alert. Each new vertical is just a new source.
+**A reliable pager for AI agents.** Herald is an open-source MCP server.
+Agents use it to send messages to people, ask them questions, or register
+watches on data sources. Herald handles dedupe, escalation, quiet hours,
+digests and replies, and runs the watches itself on Erlang/OTP pollers, so
+agents don't spend tokens checking the world.
 
-The first vertical is East Tennessee tailwaters: alerts when TVA/Corps
-release schedules change or a USGS gauge crosses a flow or temperature
-threshold.
+The first use is East Tennessee tailwater alerts. A scheduled Claude task
+keeps Herald's watches on TVA release schedules and USGS gauges up to date,
+and Herald pushes when one trips. This is a portfolio project. Every
+message says "not a safety device."
+
+- [docs/herald-mcp-design.md](docs/herald-mcp-design.md): **current plan.**
+  MCP tools, delivery semantics, architecture and a phased build.
+
+Background (the business validation that led here):
 
 - [docs/validation.md](docs/validation.md): what people already pay to be
   alerted about, a ranked list, and 2–3 cheap demand tests to run first.
